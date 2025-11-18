@@ -106,6 +106,17 @@ const CountdownTimer = () => {
       <div className="container mx-auto px-6 relative z-10">
         {/* Hero Text */}
         <div ref={heroRef} className="text-center mb-16 md:mb-24">
+          {/* Logo */}
+          <div className="flex flex-col items-center mb-8 md:mb-12">
+            <img 
+              src="/BCA LOGOS-1.png" 
+              alt="Blank Canvas Agency Logo" 
+              className="w-48 h-48 md:w-64 md:h-64 lg:w-80 lg:h-80 object-contain"
+            />
+            <p className="text-sm md:text-base lg:text-lg text-muted-foreground/80 font-light italic mt-4 tracking-wide">
+              culture architects, shaping african brands one canvas at a time
+            </p>
+          </div>
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-foreground mb-4 md:mb-6 tracking-tight text-glow">
             Blank Canvas Agency
           </h1>
