@@ -93,6 +93,17 @@ const CountdownTimer = () => {
       ref={containerRef}
       className="min-h-screen flex items-center justify-center gradient-bg relative overflow-hidden"
     >
+      {/* Backdrop Image */}
+      <div 
+        className="absolute inset-0 opacity-20"
+        style={{
+          backgroundImage: 'url(/backdrop.jpeg)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+        }}
+      />
+      
       {/* Animated gradient overlay */}
       <div 
         className="absolute inset-0 opacity-30"
@@ -117,7 +128,7 @@ const CountdownTimer = () => {
               culture architects, shaping african brands one canvas at a time
             </p>
           </div>
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-foreground mb-4 md:mb-6 tracking-tight text-glow">
+          <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-foreground mb-4 md:mb-6 tracking-tight text-glow font-bodoni">
             Blank Canvas Agency
           </h1>
           <p className="text-2xl md:text-3xl lg:text-4xl font-light text-muted-foreground">
