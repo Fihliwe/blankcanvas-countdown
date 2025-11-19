@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
+import { Button } from '@/components/ui/button';
+import NewsletterDialog from './NewsletterDialog';
 
 interface TimeLeft {
   days: number;
@@ -11,6 +13,7 @@ interface TimeLeft {
 const CountdownTimer = () => {
   const [timeLeft, setTimeLeft] = useState<TimeLeft>({ days: 0, hours: 0, minutes: 0, seconds: 0 });
   const [isLive, setIsLive] = useState(false);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
   const numbersRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -131,9 +134,18 @@ const CountdownTimer = () => {
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-foreground mb-4 md:mb-6 tracking-tight text-glow font-bodoni">
             Blank Canvas Agency
           </h1>
-          <p className="text-2xl md:text-3xl lg:text-4xl font-light text-muted-foreground">
+          <p className="text-2xl md:text-3xl lg:text-4xl font-light text-muted-foreground mb-6">
             {isLive ? 'We Are Live!' : 'Launching Soon'}
           </p>
+          {!isLive && (
+            <Button
+              onClick={() => setIsDialogOpen(true)}
+              size="lg"
+              className="font-bodoni text-lg px-8 py-6 mt-4 bg-transparent border-2 border-white/30 text-white hover:bg-transparent hover:border-white/50 hover:shadow-[0_0_30px_rgba(255,255,255,0.4)] transition-all duration-300"
+            >
+              Notify Me
+            </Button>
+          )}
         </div>
 
         {/* Countdown or Live Message */}
@@ -177,6 +189,9 @@ const CountdownTimer = () => {
           </p>
         </div>
       </div>
+
+      {/* Newsletter Dialog */}
+      <NewsletterDialog open={isDialogOpen} onOpenChange={setIsDialogOpen} />
     </div>
   );
 };
